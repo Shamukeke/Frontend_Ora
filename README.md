@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# ORA Frontend — Application React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface utilisateur de la plateforme **ORA Mentorat**, application de mise en relation entre jeunes apprentis et mentors professionnels.
 
-Currently, two official plugins are available:
+## Stack technique
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Outil        | Version |
+| ------------ | ------- |
+| React        | 19      |
+| TypeScript   | 5.9     |
+| Vite         | 7       |
+| Tailwind CSS | 4       |
+| React Router | 7       |
+| Axios        | 1.13    |
+| Recharts     | 3.7     |
 
-## React Compiler
+## Prérequis
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Node.js 20+
+- npm ou pnpm
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# 1. Installer les dépendances
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# 2. Configurer les variables d'environnement
+cp .env.example .env
+# Éditer .env si l'API tourne sur un port différent
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# 3. Lancer le serveur de développement
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+L'application est disponible sur `http://localhost:5173`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Configuration `.env`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable             | Description           | Valeur par défaut         |
+| -------------------- | --------------------- | ------------------------- |
+| `VITE_API_BASE_URL`  | URL de l'API Django   | `http://localhost:8000`   |
+
+> Les variables Vite doivent obligatoirement commencer par `VITE_` pour être exposées au navigateur.
+
+## Scripts disponibles
+
+```bash
+npm run dev       # Serveur de développement avec HMR
+npm run build     # Build de production (TypeScript + Vite)
+npm run preview   # Prévisualiser le build de production
+npm run lint      # Linter ESLint
 ```
+
+## Structure du projet
+
+```text
+Frontend_Ora/
+├── public/             # Assets statiques (images, favicon, geojson)
+├── src/
+│   ├── components/     # Composants réutilisables
+│   │   ├── acp/        # Composants Association/Chef de Pôle
+│   │   ├── ap/         # Composants Apprenti
+│   │   ├── dashboards/ # Tableaux de bord par rôle
+│   │   ├── kpis/       # Dashboards national et pôle
+│   │   ├── mentor/     # Composants Mentor
+│   │   └── ui/         # Composants génériques (StatCard…)
+│   ├── contexts/       # Contextes React (AuthContext)
+│   ├── layouts/        # Layouts par rôle (Header, Footer, Sidebar)
+│   ├── pages/          # Pages routées
+│   ├── config/         # Configuration des routes
+│   ├── data/           # Données statiques (implantations)
+│   └── mocks/          # Données fictives (dev)
+├── .env.example
+├── .gitignore
+└── index.html
+```
+
+## Rôles utilisateurs
+
+| Rôle          | Description                       |
+| ------------- | --------------------------------- |
+| Apprenti (AP) | Cherche un mentor                 |
+| Mentor        | Accompagne un apprenti            |
+| ACP           | Responsable d'association locale  |
+| CN            | Coordinateur national             |
