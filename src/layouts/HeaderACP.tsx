@@ -25,7 +25,7 @@ export function HeaderACP() {
               {user.first_name} {user.last_name}
             </h1>
             <p className="text-[11px] text-violet-300 font-semibold uppercase tracking-wider">
-              Coordinateur de Pôle
+              Coordonnateur de Pôle
             </p>
           </div>
         </div>

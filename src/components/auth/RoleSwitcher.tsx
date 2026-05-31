@@ -12,7 +12,7 @@ const ROLE_ROUTES: Record<UserRole, string> = {
 
 const roleLabels: Record<UserRole, string> = {
   CN:     'Coordination Nationale',
-  ACP:    'Coordinateur de Pôle',
+  ACP:    'Coordonnateur de Pôle',
   AP:     'Animateur de Pôle',
   MENTOR: 'Mentor',
 };
